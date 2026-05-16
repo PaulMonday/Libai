@@ -1,0 +1,104 @@
+:root {
+  --ink: #2b2620;
+  --paper: #f5efe1;
+  --paper-card: #fffdf6;
+  --accent: #8c2f23;
+  --muted: #8a7f6b;
+  --border: #d8cdb4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Georgia", serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(140, 47, 35, 0.04), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(140, 47, 35, 0.04), transparent 60%);
+  line-height: 1.9;
+  min-height: 100vh;
+}
+
+.site-header {
+  text-align: center;
+  padding: 3.5rem 1rem 2rem;
+}
+
+.site-header h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  text-indent: 0.4em;
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  font-size: 0.95rem;
+}
+
+.poems {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.poem {
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(43, 38, 32, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(43, 38, 32, 0.12);
+}
+
+.poem--wide {
+  grid-column: 1 / -1;
+}
+
+.poem-title {
+  font-size: 1.5rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.poem-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+
+.poem-body p {
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--border);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .site-header { padding-top: 2.5rem; }
+  .poem { padding: 1.5rem 1rem; }
+}
